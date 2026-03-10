@@ -21,7 +21,7 @@ public class EventProcessor : IEventProcessor
         switch (eventType)
         {
             case EventType.PlatformPublished:
-                // TODO
+                addPlatform(message);
                 break;
             default:
                 break;
@@ -46,7 +46,7 @@ public class EventProcessor : IEventProcessor
                 return EventType.Undetermined;
         }
     }
-    private void AddPlatform(string platformPublishedMessage)
+    private void addPlatform(string platformPublishedMessage)
     {
         using (var scope = _scopeFactory.CreateScope())
         {

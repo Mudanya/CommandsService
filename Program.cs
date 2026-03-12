@@ -1,6 +1,7 @@
 using CommandsService.AsynDataServices;
 using CommandsService.Data;
 using CommandsService.EventProcessor;
+using CommandsService.SyncDataServices.Grpc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +19,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("InMem"));
 //Add Repository    
 builder.Services.AddScoped<ICommandRepo, CommandRepo>();
+//Add Grpc Client
+builder.Services.AddScoped<IPlatformDataClient, PlatformDataClient>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -26,8 +29,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 app.MapControllers();
-// app.UseHttpsRedirection();
+app.UseHttpsRedirection();
 
-
+PrepDb.PrePopulation(app);
 app.Run();
 
